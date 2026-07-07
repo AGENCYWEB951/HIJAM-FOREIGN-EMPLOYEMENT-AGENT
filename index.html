@@ -727,65 +727,42 @@
     </footer>
 
     <!-- Language Translation Script -->
-    <script>
-        const translations = {
-            'en': {
-                'nav-sub': 'Foreign Employment Agent',
-                'nav-home': 'Home',
-                'nav-b2b': 'For Gulf Employers',
-                'nav-b2c': 'For Ethiopian Workers',
-                'nav-comp': 'Compliance',
-                'nav-contact': 'Contact Us',
-                'hero-title': 'Bridging Talent with Opportunity, Safely and Professionally.',
-                'trust-banner': '🛡️ Verified Musaned Partner Agency | Fully licensed for overseas recruitment & legally integrated with the Saudi Ministry of Human Resources (MHRSD).'
-            },
-            'ar': {
-                'nav-sub': 'وكالة توظيف خارجية',
-                'nav-home': 'الرئيسية',
-                'nav-b2b': 'لأصحاب العمل في الخليج',
-                'nav-b2c': 'للعمال الإثيوبيين',
-                'nav-comp': 'الامتثال',
-                'nav-contact': 'اتصل بنا',
-                'hero-title': 'سد الفجوة بين المواهب والفرص، بأمان واحترافية.',
-                'trust-banner': '🛡️ وكالة شريكة معتمدة في مساند | مرخصة بالكامل للتوظيف الخارجي ومتكاملة قانونيًا مع وزارة الموارد البشرية السعودية.'
-            },
-            'am': {
-                'nav-sub': 'የውጭ ሀገር የስራ ስምሪት ኤጀንሲ',
-                'nav-home': 'ዋና ገፅ',
-                'nav-b2b': 'ለባህረ ሰላጤ አሰሪዎች',
-                'nav-b2c': 'ለኢትዮጵያውያን ሰራተኞች',
-                'nav-comp': 'ህጋዊነት',
-                'nav-contact': 'አግኙን',
-                'hero-title': 'ችሎታን ከዕድል ጋር በደህንነት እና በሙያዊነት ማገናኘት።',
-                'trust-banner': '🛡️ የተረጋገጠ የሙሳኔድ አጋር ኤጀንሲ | ለባህር ማዶ ምልመላ ሙሉ ፈቃድ ያለው እና ከሳውዲ የሰው ሃይል ሚኒስቴር ጋር በህጋዊ መንገድ የተዋሃደ።'
-            }
-        };
+  <script>
+const translations = {
+    'en': {
+        'hero-title': 'Bridging Talent with Opportunity, Safely and Professionally.',
+        'nav-home': 'Home',
+        // Add all IDs or unique elements here
+    },
+    'ar': {
+        'hero-title': 'سد الفجوة بين المواهب والفرص، بأمان واحترافية.',
+        'nav-home': 'الرئيسية',
+    },
+    'am': {
+        'hero-title': 'ችሎታን ከዕድል ጋር በደህንነት እና በሙያዊነት ማገናኘት።',
+        'nav-home': 'ዋና ገፅ',
+    }
+};
 
-        function changeLanguage(lang) {
-            document.querySelectorAll('.lang-toggle button').forEach(btn => btn.classList.remove('active'));
-            document.getElementById('btn-' + lang).classList.add('active');
+function changeLanguage(lang) {
+    // 1. Update button styles
+    document.querySelectorAll('.lang-toggle button').forEach(btn => btn.classList.remove('active'));
+    document.getElementById('btn-' + lang).classList.add('active');
 
-            if (lang === 'ar') {
-                document.body.setAttribute('dir', 'rtl');
-            } else {
-                document.body.setAttribute('dir', 'ltr');
-            }
+    // 2. Set direction
+    document.body.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
 
-            const elementsToTranslate = document.querySelectorAll('[data-translate], #hero-title');
-            
-            elementsToTranslate.forEach(el => {
-                const key = el.getAttribute('data-translate') || el.id; 
-                
-                if (translations[lang] && translations[lang][key]) {
-                    if (key === 'trust-banner') {
-                        el.innerHTML = `<span class="neon-text">🛡️ ${lang === 'en' ? 'Verified Musaned Partner Agency' : lang === 'ar' ? 'وكالة شريكة معتمدة في مساند' : 'የተረጋገጠ የሙሳኔድ አጋር ኤጀንሲ'}</span> | ${translations[lang][key].split('|')[1]}`;
-                    } else {
-                        el.innerText = translations[lang][key];
-                    }
-                }
-            });
+    // 3. Update text content based on ID
+    // This allows you to translate without changing HTML, 
+    // provided the elements have IDs.
+    for (const [id, text] of Object.entries(translations[lang])) {
+        const element = document.getElementById(id);
+        if (element) {
+            element.innerText = text;
         }
-    </script>
+    }
+}
+</script>
 
 </body>
 </html>
