@@ -727,40 +727,45 @@
     </footer>
 
     <!-- Language Translation Script -->
-  <script>
+<script>
 const translations = {
     'en': {
-        'hero-title': 'Bridging Talent with Opportunity, Safely and Professionally.',
-        'nav-home': 'Home',
-        // Add all IDs or unique elements here
+        'nav': ['Home', 'For Gulf Employers', 'For Ethiopian Workers', 'Compliance', 'Contact Us'],
+        'h1': 'Bridging Talent with Opportunity, Safely and Professionally.',
+        'h2': ['Official Registration & Licensing', 'Contact & Location', 'Primary Country Destination', 'The B2B Partner Portal & Process', 'Our Professional Staff', 'Worker Welfare & Ethical Recruitment', 'Pre-Deployment Training Pillars', 'Our Professional Recruitment Workflow', 'Job Categories & Target Destinations', 'Job Categories & Monthly Salary Matrix', 'Required Legal Benefits', 'How to Hire Us via Musaned', 'Registration & Partnership', 'Contact HIJAM Agency', 'Our Location Reference'],
+        'p': 'HIJAM FOREIGN EMPLOYMENT AGENT is a premier, fully licensed international recruitment agency based in Addis Ababa, Ethiopia.' // Add more paragraph content here
     },
     'ar': {
-        'hero-title': 'سد الفجوة بين المواهب والفرص، بأمان واحترافية.',
-        'nav-home': 'الرئيسية',
+        'nav': ['الرئيسية', 'لأصحاب العمل في الخليج', 'للعمال الإثيوبيين', 'الامتثال', 'اتصل بنا'],
+        'h1': 'سد الفجوة بين المواهب والفرص، بأمان واحترافية.',
+        'h2': ['التسجيل والترخيص الرسمي', 'اتصل بنا والموقع', 'وجهة البلد الأساسية', 'بوابة الشركاء B2B والعملية', 'طاقمنا المهني', 'رفاهية العمال والتوظيف الأخلاقي', 'ركائز التدريب قبل المغادرة', 'سير عمل التوظيف المهني لدينا', 'فئات الوظائف والوجهات المستهدفة', 'فئات الوظائف ومصفوفة الرواتب الشهرية', 'المزايا القانونية المطلوبة', 'كيفية توظيفنا عبر مساند', 'التسجيل والشراكة', 'اتصل بوكالة حيجام', 'مرجع موقعنا'],
+        'p': 'وكالة حيجام للتوظيف الخارجي هي وكالة توظيف دولية رائدة ومرخصة بالكامل مقرها أديس أبابا، إثيوبيا.'
     },
     'am': {
-        'hero-title': 'ችሎታን ከዕድል ጋር በደህንነት እና በሙያዊነት ማገናኘት።',
-        'nav-home': 'ዋና ገፅ',
+        'nav': ['ዋና ገፅ', 'ለባህረ ሰላጤ አሰሪዎች', 'ለኢትዮጵያውያን ሰራተኞች', 'ህጋዊነት', 'አግኙን'],
+        'h1': 'ችሎታን ከዕድል ጋር በደህንነት እና በሙያዊነት ማገናኘት።',
+        'h2': ['ኦፊሴላዊ ምዝገባ እና ፈቃድ', 'አድራሻ እና ቦታ', 'ዋና መድረሻ ሀገር', 'የB2B አጋር ፖርታል እና ሂደት', 'የሙያ ሰራተኞቻችን', 'የሰራተኞች ደህንነት እና ስነ-ምግባር የተሞላበት ምልመላ', 'ከመሄድዎ በፊት የሚደረግ ስልጠና', 'የሙያ ምልመላ የስራ ፍሰታችን', 'የስራ ምድቦች እና መድረሻዎች', 'የስራ ምድቦች እና ወርሃዊ ደመወዝ', 'የሚፈለጉ ህጋዊ ጥቅማ ጥቅሞች', 'በሙሳኔድ እንዴት እንደሚቀጥሩን', 'ምዝገባ እና አጋርነት', 'ሂጃም ኤጀንሲን ያግኙ', 'የአካባቢ ማጣቀሻ'],
+        'p': 'ሂጃም የውጭ ሀገር የስራ ስምሪት ኤጀንሲ በአዲስ አበባ፣ ኢትዮጵያ የሚገኝ ዋና እና ሙሉ ፈቃድ ያለው የውጭ ሀገር የምልመላ ኤጀንሲ ነው።'
     }
 };
 
 function changeLanguage(lang) {
-    // 1. Update button styles
+    // Update active button state
     document.querySelectorAll('.lang-toggle button').forEach(btn => btn.classList.remove('active'));
     document.getElementById('btn-' + lang).classList.add('active');
-
-    // 2. Set direction
     document.body.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
 
-    // 3. Update text content based on ID
-    // This allows you to translate without changing HTML, 
-    // provided the elements have IDs.
-    for (const [id, text] of Object.entries(translations[lang])) {
-        const element = document.getElementById(id);
-        if (element) {
-            element.innerText = text;
-        }
-    }
+    // Translate Navigation
+    const navLinks = document.querySelectorAll('nav a');
+    translations[lang].nav.forEach((text, i) => { if(navLinks[i]) navLinks[i].innerText = text; });
+
+    // Translate H1
+    const h1 = document.querySelector('h1');
+    if(h1) h1.innerText = translations[lang].h1;
+
+    // Translate H2s
+    const h2s = document.querySelectorAll('h2');
+    translations[lang].h2.forEach((text, i) => { if(h2s[i]) h2s[i].innerText = text; });
 }
 </script>
 
