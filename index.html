@@ -8,6 +8,20 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
+        /* Animation for the flag */
+@keyframes popInOut {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.flag-icon {
+  width: 60px; /* Adjust size here */
+  height: auto;
+  animation: popInOut 2s infinite ease-in-out;
+  display: inline-block;
+  vertical-align: middle;
+}
         :root {
             /* Bright Blue Futuristic Palette */
             --bg-color: #030816; /* Deep midnight blue */
@@ -417,6 +431,13 @@
         </section>
 
         <!-- Dedicated Destination -->
+        <div class="flag-icon">
+  <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
+    <rect fill="#006c35" width="900" height="600"/>
+    <path fill="#ffffff" d="M450 150c-40 0-80 30-80 80s40 80 80 80 80-30 80-80-40-80-80-80z"/>
+    <text x="50%" y="50%" font-size="100" fill="white" text-anchor="middle">🇸🇦</text>
+  </svg>
+</div>
         <section id="destinations" class="panel" style="text-align: center;">
             <h2 class="neon-text">Primary Country Destination</h2>
             <div class="animated-flag">🇸🇦</div>
