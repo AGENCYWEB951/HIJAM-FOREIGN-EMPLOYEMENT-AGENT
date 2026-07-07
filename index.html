@@ -1,22 +1,10 @@
-Here is the updated complete index.html file.
-
-To achieve the bright blue neon futuristic look and make the texts more colorful, I have:
-
-Switched the core color palette to deep midnight blues and vibrant cyan/neon blue glows.
-
-Gave headers a bright cyan color and body text a crisp, light icy-blue tint so it's not just plain silver anymore.
-
-Integrated FontAwesome to bring in highly visible, attractive, and glowing WhatsApp (Neon Green) and Telegram (Neon Blue) buttons in the header and footer.
-
-Save this as index.html.
-
-HTML
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HIJAM Foreign Employment Agent</title>
+    <!-- FontAwesome for Attractive Social Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
@@ -77,7 +65,7 @@ HTML
         /* Animations */
         @keyframes popInOut {
             0% { transform: scale(1); }
-            50% { transform: scale(1.2); }
+            50% { transform: scale(1.15); }
             100% { transform: scale(1); }
         }
 
@@ -88,14 +76,15 @@ HTML
         }
 
         .animated-flag {
-            font-size: 4rem;
+            font-size: 5rem;
             display: inline-block;
             animation: popInOut 2.5s infinite alternate ease-in-out;
             cursor: pointer;
+            margin: 15px 0;
         }
 
         .animated-flag:hover {
-            transform: scale(1.4);
+            transform: scale(1.3);
             transition: transform 0.3s ease;
         }
 
@@ -104,33 +93,6 @@ HTML
             display: inline-block;
             animation: floatGM 3s infinite ease-in-out;
             margin-left: 10px;
-        }
-
-        .rotate-img-container {
-            width: 100%;
-            height: 250px;
-            background: linear-gradient(135deg, #0a1a3a, #112a55);
-            border: 1px solid var(--text-heading);
-            border-radius: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: var(--border-neon);
-            overflow: hidden;
-            position: relative;
-        }
-
-        .rotate-img-container::before {
-            content: 'Professional Worker Image / Stage';
-            color: rgba(0, 243, 255, 0.6);
-            text-align: center;
-            padding: 20px;
-        }
-
-        .rotate-img-container:hover {
-            transform: rotateY(15deg) scale(1.05);
-            box-shadow: 0 0 25px rgba(0, 243, 255, 0.6);
         }
 
         /* Structural Elements */
@@ -304,8 +266,6 @@ HTML
         }
 
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
-        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
 
         table {
             width: 100%;
@@ -380,10 +340,12 @@ HTML
 </head>
 <body dir="ltr">
 
+    <!-- Trust Banner -->
     <div class="trust-banner" data-translate="trust-banner">
         <span class="neon-text">🛡️ Verified Musaned Partner Agency</span> | Fully licensed for overseas recruitment & legally integrated with the Saudi Ministry of Human Resources (MHRSD). Official License No: [MT/AA/14/707/4375748/2015]
     </div>
 
+    <!-- Header & Navigation -->
     <header>
         <div>
             <h2 class="neon-text" style="margin:0; font-size: 1.5rem; color: #fff;">HIJAM AGENCY</h2>
@@ -400,11 +362,13 @@ HTML
         </nav>
         
         <div class="header-controls">
+            <!-- Language Toggler -->
             <div class="lang-toggle">
                 <button onclick="changeLanguage('en')" id="btn-en" class="active">EN</button>
                 <button onclick="changeLanguage('ar')" id="btn-ar">العربية</button>
                 <button onclick="changeLanguage('am')" id="btn-am">አማርኛ</button>
             </div>
+            <!-- Social Icons -->
             <a href="https://wa.me/251912418325" class="social-btn btn-whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
             <a href="https://t.me/+251912418325" class="social-btn btn-telegram"><i class="fab fa-telegram-plane"></i> Telegram</a>
         </div>
@@ -412,6 +376,7 @@ HTML
 
     <div class="container">
         
+        <!-- Hero / About Section -->
         <section id="home" class="panel">
             <h1 class="neon-text" id="hero-title" style="text-align: center; font-size: 2.5rem;">Bridging Talent with Opportunity, Safely and Professionally.</h1>
             <p style="text-align: center; font-size: 1.15rem; max-width: 900px; margin: 20px auto;">
@@ -422,6 +387,7 @@ HTML
             </p>
         </section>
 
+        <!-- Compliance & Licensing (Legal Info) -->
         <section id="compliance" class="panel grid-2">
             <div>
                 <h2 class="neon-text">Official Registration & Licensing</h2>
@@ -450,6 +416,7 @@ HTML
             </div>
         </section>
 
+        <!-- Dedicated Destination -->
         <section id="destinations" class="panel" style="text-align: center;">
             <h2 class="neon-text">Primary Country Destination</h2>
             <div class="animated-flag">🇸🇦</div>
@@ -457,13 +424,7 @@ HTML
             <p>Focus: Direct integration with the Musaned platform. We seamlessly map Musaned contracts to the Ethiopian E-LMIS system in strict compliance with the Saudi Ministry of Human Resources rules.</p>
         </section>
 
-        <section class="grid-4" style="margin-bottom: 40px;">
-            <div class="rotate-img-container"></div>
-            <div class="rotate-img-container"></div>
-            <div class="rotate-img-container"></div>
-            <div class="rotate-img-container"></div>
-        </section>
-
+        <!-- B2B Partner Portal -->
         <section id="b2b" class="panel">
             <h2 class="neon-text">The B2B Partner Portal & Process</h2>
             <p style="margin-bottom: 20px; font-size: 1.1rem;">Gulf recruitment offices need to know you can deliver legally cleared, competent workers. Outline of our strict, compliant onboarding pipeline:</p>
@@ -488,6 +449,7 @@ HTML
             </div>
         </section>
 
+        <!-- Worker Welfare & B2C -->
         <section id="b2c" class="panel grid-2">
             <div>
                 <h2 class="neon-text">Worker Welfare & Ethical Recruitment</h2>
@@ -507,6 +469,7 @@ HTML
             </div>
         </section>
 
+        <!-- Categories and Matrices -->
         <section class="panel">
             <h2 class="neon-text">Job Categories & Target Destinations</h2>
             <table>
@@ -538,6 +501,7 @@ HTML
         </section>
     </div>
 
+    <!-- Footer -->
     <footer id="contact">
         <h2 class="neon-text" style="font-size: 2rem;">Contact HIJAM Agency</h2>
         <p style="font-size: 1.1rem; color: var(--text-heading);"><strong>For Foreign Agencies:</strong> "Request Manpower / Partner With Us"</p>
@@ -554,6 +518,7 @@ HTML
         <p style="margin-top: 40px; font-size: 0.85rem; color: rgba(255,255,255,0.4);">© 2026 HIJAM FOREIGN EMPLOYEMENT AGENT. All Rights Reserved.</p>
     </footer>
 
+    <!-- Language Translation Script -->
     <script>
         const translations = {
             'en': {
