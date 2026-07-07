@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HIJAM Foreign Employment Agent</title>
+    <style>
+        :root {
+            --bg-color: #0a0a0c;
+            --panel-bg: rgba(25, 25, 30, 0.7);
+            --silver-base: #c0c0c0;
+            --silver-light: #f5f5f5;
+            --neon-glow: 0 0 5px #fff, 0 0 10px #c0c0c0, 0 0 20px #8aa1a1, 0 0 40px #8aa1a1;
+            --border-neon: 0 0 10px rgba(192, 192, 192, 0.5);
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--silver-base);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: all 0.3s ease;
+        }
+
+        /* Typography & Neon Text */
+        h1, h2, h3, h4 {
+            color: var(--silver-light);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .neon-text {
+            text-shadow: var(--neon-glow);
+        }
+
+        /* Animations */
+        @keyframes popInOut {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes floatGM {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-5px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        .animated-flag {
+            font-size: 4rem;
+            display: inline-block;
+            animation: popInOut 2.5s infinite alternate ease-in-out;
+            cursor: pointer;
+        }
+
+        .animated-flag:hover {
+            transform: scale(1.4);
+            transition: transform 0.3s ease;
+        }
+
+        .gm-icon {
+            font-size: 1.5rem;
+            display: inline-block;
+            animation: floatGM 3s infinite ease-in-out;
+            margin-left: 10px;
+        }
+
+        .rotate-img-container {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #1a1a24, #2a2a35);
+            border: 1px solid var(--silver-base);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--border-neon);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .rotate-img-container::before {
+            content: 'Professional Worker Image / Stage';
+            color: rgba(192,192,192,0.5);
+            text-align: center;
+            padding: 20px;
+        }
+
+        .rotate-img-container:hover {
+            transform: rotateY(15deg) scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+        }
+
+        /* Structural Elements */
+        .trust-banner {
+            background: linear-gradient(90deg, #111, #222, #111);
+            color: #fff;
+            text-align: center;
+            padding: 10px;
+            font-weight: bold;
+            border-bottom: 1px solid var(--silver-base);
+            box-shadow: var(--border-neon);
+            font-size: 0.9rem;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(10, 10, 12, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(192,192,192,0.3);
+            z-index: 1000;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: var(--silver-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            transition: text-shadow 0.3s;
+        }
+
+        nav a:hover {
+            text-shadow: var(--neon-glow);
+        }
+
+        /* Language Toggle Styles */
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .lang-toggle {
+            display: flex;
+            gap: 5px;
+            background: rgba(25, 25, 30, 0.8);
+            padding: 5px;
+            border-radius: 25px;
+            border: 1px solid rgba(192,192,192,0.3);
+        }
+
+        .lang-toggle button {
+            background: transparent;
+            border: none;
+            color: var(--silver-base);
+            padding: 5px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+        }
+
+        .lang-toggle button:hover {
+            color: #fff;
+        }
+
+        .lang-toggle button.active {
+            background: var(--silver-light);
+            color: var(--bg-color);
+            box-shadow: var(--neon-glow);
+        }
+
+        .whatsapp-btn {
+            background: transparent;
+            color: var(--silver-light);
+            border: 1px solid var(--silver-light);
+            padding: 8px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            box-shadow: var(--border-neon);
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .whatsapp-btn:hover {
+            background: var(--silver-light);
+            color: var(--bg-color);
+            box-shadow: var(--neon-glow);
+        }
+
+        /* RTL (Arabic) Support Formatting */
+        body[dir="rtl"] {
+            text-align: right;
+            font-family: 'Arial', sans-serif; /* Better for Arabic rendering */
+        }
+        
+        body[dir="rtl"] nav ul {
+            flex-direction: row-reverse;
+        }
+        
+        body[dir="rtl"] .timeline-step {
+            border-left: none;
+            border-right: 2px solid var(--silver-base);
+            padding-left: 0;
+            padding-right: 20px;
+        }
+        
+        body[dir="rtl"] .timeline-step::before {
+            left: auto;
+            right: -8px;
+        }
+        
+        body[dir="rtl"] th, body[dir="rtl"] td {
+            text-align: right;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .panel {
+            background: var(--panel-bg);
+            border: 1px solid rgba(192,192,192,0.2);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            color: var(--silver-light);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(192,192,192,0.3);
+        }
+
+        th {
+            background: rgba(192,192,192,0.1);
+            text-transform: uppercase;
+        }
+
+        tr:hover {
+            background: rgba(192,192,192,0.05);
+        }
+
+        .timeline-step {
+            border-left: 2px solid var(--silver-base);
+            padding-left: 20px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .timeline-step::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 0;
+            width: 14px;
+            height: 14px;
+            background: var(--bg-color);
+            border: 2px solid var(--silver-base);
+            border-radius: 50%;
+            box-shadow: var(--neon-glow);
+        }
+
+        .highlight-box {
+            border: 1px solid var(--silver-base);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            box-shadow: inset 0 0 10px rgba(192,192,192,0.1);
+        }
+
+        footer {
+            background: #050505;
+            border-top: 1px solid var(--silver-base);
+            padding: 40px 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body dir="ltr">
+
+    <!-- Trust Banner -->
+    <div class="trust-banner" data-translate="trust-banner">
+        <span class="neon-text">🛡️ Verified Musaned Partner Agency</span> | Fully licensed for overseas recruitment & legally integrated with the Saudi Ministry of Human Resources (MHRSD). Official License No: [MT/AA/14/707/4375748/2015]
+    </div>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div>
+            <h2 class="neon-text" style="margin:0; font-size: 1.5rem;">HIJAM AGENCY</h2>
+            <small data-translate="nav-sub">Foreign Employment Agent</small>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home" data-translate="nav-home">Home</a></li>
+                <li><a href="#b2b" data-translate="nav-b2b">For Gulf Employers</a></li>
+                <li><a href="#b2c" data-translate="nav-b2c">For Ethiopian Workers</a></li>
+                <li><a href="#compliance" data-translate="nav-comp">Compliance</a></li>
+                <li><a href="#contact" data-translate="nav-contact">Contact Us</a></li>
+            </ul>
+        </nav>
+        
+        <div class="header-controls">
+            <!-- Language Toggler -->
+            <div class="lang-toggle">
+                <button onclick="changeLanguage('en')" id="btn-en" class="active">EN</button>
+                <button onclick="changeLanguage('ar')" id="btn-ar">العربية</button>
+                <button onclick="changeLanguage('am')" id="btn-am">አማርኛ</button>
+            </div>
+            <a href="https://wa.me/251912418325" class="whatsapp-btn">💬 WhatsApp Us</a>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- Hero / About Section -->
+        <section id="home" class="panel">
+            <h1 class="neon-text" id="hero-title" style="text-align: center; font-size: 2.5rem;">Bridging Talent with Opportunity, Safely and Professionally.</h1>
+            <p style="text-align: center; font-size: 1.1rem; max-width: 900px; margin: 20px auto;">
+                HIJAM FOREIGN EMPLOYMENT AGENT is a premier, fully licensed international recruitment agency based in Addis Ababa, Ethiopia. We specialize in the ethical sourcing, comprehensive training, and legal deployment of skilled and semi-skilled Ethiopian workers—with a core specialization in professional domestic and household personnel—to the Gulf Cooperation Council (GCC) countries.
+            </p>
+            <p style="text-align: center; font-size: 1.1rem; max-width: 900px; margin: 0 auto;">
+                Built on the foundations of trust, efficiency, and human dignity, HIJAM acts as a dependable bridge between eager, qualified Ethiopian workers and premier recruitment agencies and employers across Saudi Arabia. We understand that household management requires more than just labor—it requires trust, competence, and seamless adaptability.
+            </p>
+        </section>
+
+        <!-- Compliance & Licensing (Legal Info) -->
+        <section id="compliance" class="panel grid-2">
+            <div>
+                <h2 class="neon-text">Official Registration & Licensing</h2>
+                <p><strong>በኢትዮጵያ የውጪአገር ሥራ ሥምሪት አዋጅ ቁጥር 923/2008 እና 1246/2013 መሰረት</strong></p>
+                <p>Enabling a Private Employment Agency to Provide Employment Service as per the Ethiopia's Overseas Employment Proclamation no. 923/2016 and 1246/2021.</p>
+                
+                <div class="highlight-box" style="margin-top: 20px;">
+                    <ul style="list-style: none; line-height: 2;">
+                        <li><strong>1. Owner/Company Name:</strong> ZEYNIYA REDI HUSSEN (ዘይኒያ ረዲ ሁሴን)</li>
+                        <li><strong>2. Nationality:</strong> Ethiopian (ኢትዮጵያዊ)</li>
+                        <li><strong>3. Trade Name:</strong> HIJAM FOREIGN EMPLOYEMENT AGENT (ሂጃም በዉጭ ሀገር ስራና ሰራተኛ አገናኝ)</li>
+                        <li><strong>4. General Manager Name:</strong> ZEYNIYA REDI HUSSEN (ዘይኒያ ረዲ ሁሴን) <span class="gm-icon">🧕</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <h2 class="neon-text">Contact & Location</h2>
+                <div class="highlight-box">
+                    <ul style="list-style: none; line-height: 2;">
+                        <li><strong>5. Business Address:</strong><br> Region: Addis Ababa (ክልል አዲስ አበባ)<br> Zone/Sub City: Lemi Kura (ዞን/ክፍለ ከተማ ለሚ ኩራ)<br> Woreda: 03 (ወረዳ 03)<br> House No: New (አዲስ)</li>
+                        <li><strong>6. Telephone:</strong> 0912418325</li>
+                        <li><strong>7. Email:</strong> <a href="mailto:hijamagent9@gmail.com" style="color: var(--silver-light);">hijamagent9@gmail.com</a></li>
+                        <li><strong>8. Social Media:</strong> WhatsApp, Telegram linked with 0912418325</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dedicated Destination -->
+        <section id="destinations" class="panel" style="text-align: center;">
+            <h2 class="neon-text">Primary Country Destination</h2>
+            <div class="animated-flag">🇸🇦</div>
+            <h3>Saudi Arabia (KSA) Route</h3>
+            <p>Focus: Direct integration with the Musaned platform. We seamlessly map Musaned contracts to the Ethiopian E-LMIS system in strict compliance with the Saudi Ministry of Human Resources rules.</p>
+        </section>
+
+        <!-- Professional Imagery Carousel Placeholder -->
+        <section class="grid-4" style="margin-bottom: 40px;">
+            <div class="rotate-img-container"></div>
+            <div class="rotate-img-container"></div>
+            <div class="rotate-img-container"></div>
+            <div class="rotate-img-container"></div>
+        </section>
+
+        <!-- B2B Partner Portal -->
+        <section id="b2b" class="panel">
+            <h2 class="neon-text">The B2B Partner Portal & Process</h2>
+            <p style="margin-bottom: 20px;">Gulf recruitment offices need to know you can deliver legally cleared, competent workers. Outline of our strict, compliant onboarding pipeline:</p>
+            
+            <div class="grid-2">
+                <div class="timeline-step">
+                    <h4>Step 1: Agency Partnership & Attestation</h4>
+                    <p>Verify the Gulf agency or sponsor through the Ethiopian Embassy. Upload the Job Order onto the official E-LMIS platform.</p>
+                </div>
+                <div class="timeline-step">
+                    <h4>Step 2: Candidate Sourcing & E-LMIS</h4>
+                    <p>Source candidates legally and ensure they are registered in the national Labour Market Information System (Minimum age: 25 for Gulf).</p>
+                </div>
+                <div class="timeline-step">
+                    <h4>Step 3: Medical Clearance & Training</h4>
+                    <p>Official GAMCA medical fitness exams. Mandatory 21-day pre-departure training via certified TVET institutions.</p>
+                </div>
+                <div class="timeline-step">
+                    <h4>Step 4: Visa Stamping & Flight Booking</h4>
+                    <p>Process visas via Tasheer / Enjaz / MoFA platforms. Book travel exclusively through Ethiopian Airlines as legally mandated.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Worker Welfare & B2C -->
+        <section id="b2c" class="panel grid-2">
+            <div>
+                <h2 class="neon-text">Worker Welfare & Ethical Recruitment</h2>
+                <ul style="margin-left: 20px; margin-top: 15px;">
+                    <li><strong>No Fees for Workers:</strong> We never charge recruitment, flight, or medical fees to domestic workers. All costs are covered by the employer.</li>
+                    <li><strong>Embassy Registration:</strong> Every worker deployed is registered with the Ethiopian Embassy.</li>
+                    <li><strong>24/7 Support Hotline:</strong> Direct WhatsApp helpline for deployed workers to report issues.</li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="neon-text">Pre-Deployment Training Pillars</h2>
+                <ul style="margin-left: 20px; margin-top: 15px;">
+                    <li><strong>Modern Home Management:</strong> Practical training on advanced appliances.</li>
+                    <li><strong>Cultural Orientation:</strong> Education into Gulf household norms, traditions, and privacy expectations.</li>
+                    <li><strong>Crisis Management:</strong> Teaching proper communication via official channels.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Categories and Matrices -->
+        <section class="panel">
+            <h2 class="neon-text">Job Categories & Target Destinations</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Job Category</th>
+                        <th>Target Destinations</th>
+                        <th>Training Provided</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Housemaids / Domestic Helpers</td>
+                        <td>Saudi Arabia 🇸🇦</td>
+                        <td>Household management, language basics, and cultural orientation</td>
+                    </tr>
+                    <tr>
+                        <td>Home Cooks & Chefs</td>
+                        <td>Saudi Arabia 🇸🇦</td>
+                        <td>Middle Eastern culinary basics and kitchen safety standards</td>
+                    </tr>
+                    <tr>
+                        <td>Private Drivers</td>
+                        <td>Saudi Arabia 🇸🇦</td>
+                        <td>Navigation, driving etiquette, and basic mechanical knowledge</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <h2 class="neon-text">Contact HIJAM Agency</h2>
+        <p><strong>For Foreign Agencies:</strong> "Request Manpower / Partner With Us"</p>
+        <p><strong>For Job Seekers:</strong> "Register to Work / ይመዝገቡ"</p>
+        <br>
+        <p>Email: <a href="mailto:hijamagent9@gmail.com" style="color: var(--silver-light);">hijamagent9@gmail.com</a></p>
+        <p>Telephone / WhatsApp / Telegram: <strong>0912418325</strong></p>
+        <div style="margin-top: 20px;">
+            <a href="https://wa.me/251912418325" class="whatsapp-btn">Connect via WhatsApp</a>
+        </div>
+        <p style="margin-top: 30px; font-size: 0.8rem; color: rgba(192,192,192,0.5);">© 2026 HIJAM FOREIGN EMPLOYEMENT AGENT. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Language Translation Script -->
+    <script>
+        // Dictionary for translation. Add more keys here as needed to translate the rest of the site!
+        const translations = {
+            'en': {
+                'nav-sub': 'Foreign Employment Agent',
+                'nav-home': 'Home',
+                'nav-b2b': 'For Gulf Employers',
+                'nav-b2c': 'For Ethiopian Workers',
+                'nav-comp': 'Compliance',
+                'nav-contact': 'Contact Us',
+                'hero-title': 'Bridging Talent with Opportunity, Safely and Professionally.',
+                'trust-banner': '🛡️ Verified Musaned Partner Agency | Fully licensed for overseas recruitment & legally integrated with the Saudi Ministry of Human Resources (MHRSD).'
+            },
+            'ar': {
+                'nav-sub': 'وكالة توظيف خارجية',
+                'nav-home': 'الرئيسية',
+                'nav-b2b': 'لأصحاب العمل في الخليج',
+                'nav-b2c': 'للعمال الإثيوبيين',
+                'nav-comp': 'الامتثال',
+                'nav-contact': 'اتصل بنا',
+                'hero-title': 'سد الفجوة بين المواهب والفرص، بأمان واحترافية.',
+                'trust-banner': '🛡️ وكالة شريكة معتمدة في مساند | مرخصة بالكامل للتوظيف الخارجي ومتكاملة قانونيًا مع وزارة الموارد البشرية السعودية.'
+            },
+            'am': {
+                'nav-sub': 'የውጭ ሀገር የስራ ስምሪት ኤጀንሲ',
+                'nav-home': 'ዋና ገፅ',
+                'nav-b2b': 'ለባህረ ሰላጤ አሰሪዎች',
+                'nav-b2c': 'ለኢትዮጵያውያን ሰራተኞች',
+                'nav-comp': 'ህጋዊነት',
+                'nav-contact': 'አግኙን',
+                'hero-title': 'ችሎታን ከዕድል ጋር በደህንነት እና በሙያዊነት ማገናኘት።',
+                'trust-banner': '🛡️ የተረጋገጠ የሙሳኔድ አጋር ኤጀንሲ | ለባህር ማዶ ምልመላ ሙሉ ፈቃድ ያለው እና ከሳውዲ የሰው ሃይል ሚኒስቴር ጋር በህጋዊ መንገድ የተዋሃደ።'
+            }
+        };
+
+        function changeLanguage(lang) {
+            // 1. Update button visual states
+            document.querySelectorAll('.lang-toggle button').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('btn-' + lang).classList.add('active');
+
+            // 2. Adjust layout direction for Arabic (RTL) vs English/Amharic (LTR)
+            if (lang === 'ar') {
+                document.body.setAttribute('dir', 'rtl');
+            } else {
+                document.body.setAttribute('dir', 'ltr');
+            }
+
+            // 3. Swap the text using the dictionary
+            const elementsToTranslate = document.querySelectorAll('[data-translate], #hero-title');
+            
+            elementsToTranslate.forEach(el => {
+                // Check if it has a data-translate attribute, otherwise check ID
+                const key = el.getAttribute('data-translate') || el.id; 
+                
+                if (translations[lang] && translations[lang][key]) {
+                    // If it's the trust banner with the neon span, keep the span structure
+                    if (key === 'trust-banner') {
+                        el.innerHTML = `<span class="neon-text">🛡️ ${lang === 'en' ? 'Verified Musaned Partner Agency' : lang === 'ar' ? 'وكالة شريكة معتمدة في مساند' : 'የተረጋገጠ የሙሳኔድ አጋር ኤጀንሲ'}</span> | ${translations[lang][key].split('|')[1]}`;
+                    } else {
+                        el.innerText = translations[lang][key];
+                    }
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
